@@ -94,7 +94,7 @@ header h2 { margin: 0; font-size: 1.6em; font-weight: 700; flex-grow: 1; text-sh
     background: rgba(255, 255, 255, 0.8); transition: all 0.3s ease;
 }
 .input-group input:focus, .input-group select:focus { outline: none; box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3); background: white; }
-.input-group label { color: white; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); }
+.input-group label { color: green; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); }
 
 /* DASHBOARD */
 .user-status-card {
@@ -432,7 +432,13 @@ const TIER_DATA = [
 const LOCATION_DATA = {
     'Kota Surabaya': 'Surabaya', 'Kota Malang': 'Malang', 'Kota Kediri': 'Kediri',
     'Kota Madiun': 'Madiun', 'Kota Batu': 'Batu', 'Kabupaten Malang': 'Kab. Malang',
-    'Kabupaten Sidoarjo': 'Sidoarjo', 'Kabupaten Gresik': 'Gresik', 'Kabupaten Tulungagung': 'Tulungagung'
+    'Kabupaten Sidoarjo': 'Sidoarjo', 'Kabupaten Gresik': 'Gresik', 'Kabupaten Tulungagung': 'Tulungagung',
+    'Kota Blitar': 'Blitar', 'Kota Mojokerto': 'Mojokerto', 'Kota Pasuruan': 'Pasuruan',
+    'Kota Probolinggo': 'Probolinggo', 'Kabupaten Bangkalan': 'Bangkalan', 'Kabupaten Banyuwangi': 'Banyuwangi',
+    'Kabupaten Bondowoso': 'Bondowoso', 'Kabupaten Jombang': 'Jombang', 'Kabupaten Lamongan': 'Lamongan',
+    'Kabupaten Lumajang': 'Lumajang', 'Kabupaten Magetan': 'Magetan', 'Kabupaten Nganjuk': 'Nganjuk',
+    'Kabupaten Ngawi': 'Ngawi', 'Kabupaten Pacitan': 'Pacitan', 'Kabupaten Pamekasan': 'Pamekasan',
+    'Kabupaten Tuban': 'Tuban', 'Kabupaten Sumenep': 'Sumenep', 'Kabupaten Situbondo': 'Situbondo'
 };
 
 // --- DATA MATERI (DIPERBARUI SESUAI PERMINTAAN) ---
@@ -608,7 +614,7 @@ function renderOnboardingPage() {
             </div>
             <div class="input-group">
                 <label>Usia</label>
-                <input type="number" id="input-umur" placeholder="10-30">
+                <input type="number" id="input-umur" placeholder="0-90">
             </div>
             <div class="input-group">
                 <label>Kota Asal</label>
@@ -964,16 +970,16 @@ let ttsAnswered = {};
 // Catatan: Anda memiliki 2 soal 'D4' dan 'D3' dengan startY dan startX yang sama (12, 12).
 // Ini akan menyebabkan konflik di TTS. Saya memodifikasi 'D4' agar tidak berkonflik.
 const ttsData = [
-    { id: 'M1', startX: 1, startY: 6, direction: 'A', length: 8, clue: "Mencatat aksi harian.", answer: 'TRACKING' },
-    { id: 'M2', startX: 1, startY: 1, direction: 'A', length: 8, clue: "Nama aplikasi ini.", answer: 'ECOTRACK' },
-    { id: 'M3', startX: 10, startY: 1, direction: 'A', length: 4, clue: "Tujuan pembangunan berkelanjutan.", answer: 'SDGS' },
-    { id: 'M4', startX: 7, startY: 3, direction: 'A', length: 5, clue: "Wilayah alami makhluk hidup.", answer: 'BIOMA' },
-    { id: 'M5', startX: 1, startY: 4, direction: 'A', length: 5, clue: "Paru-paru bumi.", answer: 'POHON' },
-    { id: 'D1', startX: 8, startY: 0, direction: 'D', length: 5, clue: "Cuaca ekstrem, panas bumi.", answer: 'IKLIM' },
-    { id: 'D2', startX: 10, startY: 1, direction: 'D', length: 6, clue: "Sisa buangan aktivitas.", answer: 'SAMPAH' },
-    { id: 'D3', startX: 12, startY: 12, direction: 'D', length: 9, clue: "Menanam kembali hutan.", answer: 'REBOISASI' },
-    { id: 'D4', startX: 14, startY: 1, direction: 'D', length: 7, clue: "Mengubah sampah jadi barang baru.", answer: 'RECYCLE' }, // startX dimodifikasi
-    { id: 'D5', startX: 5, startY: 0, direction: 'D', length: 7, clue: "Sampah terurai alam.", answer: 'ORGANIK' }
+    { id: 'M1', startX: 1, startY: 9, direction: 'A', length: 8, clue: "Mencatat aksi harian.", answer: 'TRACKING' },
+    { id: 'M2', startX: 1, startY: 4, direction: 'A', length: 8, clue: "Platform digital untuk mencatat aksi peduli lingkungan terbaik.", answer: 'ECOTRACK' },
+    { id: 'M3', startX: 10, startY: 4, direction: 'A', length: 4, clue: "Tujuan pembangunan berkelanjutan.", answer: 'SDGS' },
+    { id: 'M4', startX: 7, startY: 6, direction: 'A', length: 5, clue: "Wilayah alami makhluk hidup.", answer: 'BIOMA' },
+    { id: 'M5', startX: 1, startY: 7, direction: 'A', length: 5, clue: "Paru-paru bumi.", answer: 'POHON' },
+    { id: 'D1', startX: 8, startY: 3, direction: 'D', length: 5, clue: "Cuaca ekstrem, panas bumi.", answer: 'IKLIM' },
+    { id: 'D2', startX: 10, startY: 4, direction: 'D', length: 6, clue: "Sisa buangan aktivitas.", answer: 'SAMPAH' },
+    { id: 'D3', startX: 7, startY: 8, direction: 'D', length: 5, clue: "Gerakan udara, faktor cuaca dan energi terbarukan.", answer: 'ANGIN' },
+    { id: 'D4', startX: 2, startY: 9, direction: 'D', length: 5, clue: "Nama lain hutan belantara.", answer: 'RIMBA' }, // startX dimodifikasi
+    { id: 'D5', startX: 5, startY: 3, direction: 'D', length: 7, clue: "Sampah terurai alam.", answer: 'ORGANIK' }
 ];
 
 function initializeTTS() {
@@ -996,7 +1002,7 @@ function initializeTTS() {
     
     document.getElementById('tts-feedback').textContent = "";
 
-    ttsGridState = Array.from({ length: TTS_SIZE }, () => Array(TTS_SIZE).fill({ char: '', wordIds: [] }));
+    ttsGridState = Array.from({ length: TTS_SIZE }, () => Array.from({ length: TTS_SIZE }, () => ({ char: '', wordIds: [] })));
     const ttsGrid = document.getElementById('tts-grid');
     ttsGrid.innerHTML = '';
     ttsGrid.style.pointerEvents = 'auto';
